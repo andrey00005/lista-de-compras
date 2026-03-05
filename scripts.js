@@ -3,14 +3,12 @@ const toggle = document.querySelector(".mensagem")
 const close = document.querySelector(".close")
 
 function newItem(mensagem) {
-  
-const newLi = document.createElement("li")
-const newInput = document.createElement("input")
-const newSpan = document.createElement("span")
-const newButton = document.createElement("button")
-const newImg = document.createElement("img")
-const label = document.createElement("label")
-
+  const newLi = document.createElement("li")
+  const newInput = document.createElement("input")
+  const newSpan = document.createElement("span")
+  const newButton = document.createElement("button")
+  const newImg = document.createElement("img")
+  const label = document.createElement("label")
 
 newLi.classList.add("item")
 newInput.type = "checkbox"
@@ -22,15 +20,14 @@ label.append(newInput, newSpan)
 
 newButton.append(newImg)
 newButton.type = "button"
-newButton.setAttribute("aria-label", `Remover item: ${mensagem}`)//atencao
+newButton.setAttribute("aria-label", `Remover item: ${mensagem}`)//para ser falado por leitores de tela
 label.classList.add("item-label")
 
-ul.append(newLi)  
+ul.prepend(newLi)//linha a qual de fato é adicionado um novo item na lista
 
-
-// 🔥 remover item ao clicar na lixeira
+// remover item ao clicar na lixeira
   newButton.addEventListener("click", () => {
-    newLi.remove()
+    newLi.remove()//vai remover a LI toda criada pela função newSpan.
     toggle.classList.remove("toggle")
     setTimeout(() => {
     toggle.classList.add("toggle")
@@ -40,7 +37,7 @@ ul.append(newLi)
 
   newInput.onchange = () => {
   if (newInput.checked) {
-    newSpan.classList.add("riscado")//newSpan foi criado aqui, nao ta sendo chamado com queryselector
+    newSpan.classList.add("riscado")//newSpan foi criado aqui dentro desse escopo, nao ta sendo chamado com queryselector, ela é criada de forma única a cada vez que é chamada pela função newItem para criar um novo elemento.
     console.log("Item concluído")
   } else {
     newSpan.classList.remove("riscado")
@@ -58,6 +55,8 @@ const form = document.querySelector("form")
 const inputAdd = document.querySelector("#item")
 const clear = document.querySelector("#clear")
 
+
+//criar um novo item
 form.onsubmit = (e) => {
   e.preventDefault()
   inputAdd.value = inputAdd.value.trim()
@@ -66,6 +65,7 @@ form.onsubmit = (e) => {
   inputAdd.value = ""
 }
 
+// botão reset
 clear.onclick = () => {
   ul.innerHTML = ""
   newItem("Comprar pão")
@@ -73,6 +73,7 @@ clear.onclick = () => {
   newItem("Salsicha")
 }
 
+// alerta de item excluído
 close.onclick = () => {
     toggle.classList.add("toggle")
 }

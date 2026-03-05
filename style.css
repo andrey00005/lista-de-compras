@@ -18,7 +18,7 @@ body {
 /* Acessibilidade: foco visível */
 :focus-visible {
   outline: 3px solid #ca3884;
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 /* Texto acessível (invisível na tela) */
@@ -38,7 +38,7 @@ body {
    HEADER
    ========================================================= */
 header {
-  margin-top: 50px;
+  margin-top: 20px;
   margin-bottom: 50px;
 }
 
@@ -55,7 +55,9 @@ main {
   background: none;
   border: none;
   padding: 0;
-
+  display: flex;
+  align-items: center;
+  gap: 5px;
   color: #ca3884;
   font: inherit;
   cursor: pointer;
@@ -63,6 +65,13 @@ main {
 
 #clear:hover {
   color: #a52c6b;
+}
+
+#clear img{
+  width: 16px;
+}
+#clear:hover{
+  filter: brightness(0.85) saturate(0.9) contrast(1.1);
 }
 
 h1 {
