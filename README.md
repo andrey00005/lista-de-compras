@@ -17,7 +17,7 @@ Diferente de uma aula guiada, o desafio fornecia apenas:
 - os **requisitos funcionais da aplicação**
 - o **design da interface no Figma**
 
-A implementação da lógica, estrutura do HTML, estilos em CSS e manipulação do DOM em JavaScript foram desenvolvidas de forma independente.
+A partir desses requisitos, implementei toda a lógica da aplicação, estrutura em HTML, estilos em CSS e manipulação do DOM com JavaScript.
 
 ---
 
